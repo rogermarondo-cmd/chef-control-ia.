@@ -1,0 +1,70 @@
+{
+  "jurisdiction": "ES",
+  "status": "draft_requires_legal_review",
+  "languages": [
+    "ca",
+    "es",
+    "eu",
+    "gl"
+  ],
+  "types": [
+    "SL",
+    "SA",
+    "societat_civil",
+    "cooperativa",
+    "autonom"
+  ],
+  "steps": [
+    {
+      "id": "activity",
+      "requiredReview": "Activity, licenses and legal form suitability"
+    },
+    {
+      "id": "founders",
+      "requiredReview": "Founders, ownership and representation"
+    },
+    {
+      "id": "name",
+      "requiredReview": "Name reservation where applicable"
+    },
+    {
+      "id": "capital",
+      "requiredReview": "Capital requirements and contributions for chosen form"
+    },
+    {
+      "id": "statutes",
+      "requiredReview": "Articles or agreement appropriate to legal form"
+    },
+    {
+      "id": "notary",
+      "requiredReview": "Public deed where required"
+    },
+    {
+      "id": "tax",
+      "requiredReview": "NIF and tax census registration"
+    },
+    {
+      "id": "registry",
+      "requiredReview": "Applicable registry and filing requirements"
+    },
+    {
+      "id": "social_security",
+      "requiredReview": "Social Security registration and applicable regime"
+    },
+    {
+      "id": "licenses",
+      "requiredReview": "Municipal and sector permits"
+    },
+    {
+      "id": "employees",
+      "requiredReview": "Employer registration and hiring obligations"
+    }
+  ],
+  "officialEntryPoints": [
+    "https://paeelectronico.es/",
+    "https://sede.agenciatributaria.gob.es/",
+    "https://www.seg-social.es/",
+    "https://www.boe.es/"
+  ],
+  "notes": "Steps are conditional, not universal or legally validated. Do not mark complete without evidence. Local and autonomous community requirements must be reviewed."
+}
