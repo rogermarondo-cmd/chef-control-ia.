@@ -1,0 +1,80 @@
+{
+  "year": 2026,
+  "agreement": "79000275011992",
+  "annex": "B.4",
+  "source": "https://www.ccoo.cat/serveis/wp-content/uploads/sites/220/2026/03/convenio_hosteleria.pdf#page=66",
+  "status": "pending_independent_review",
+  "automaticSalaryEnabled": false,
+  "columns": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "monthlyCents": {
+    "I": [
+      235522,
+      218507,
+      209955,
+      201462,
+      192955,
+      209955
+    ],
+    "II": [
+      226861,
+      209955,
+      201462,
+      192956,
+      184418,
+      201462
+    ],
+    "III": [
+      218507,
+      201480,
+      192956,
+      184418,
+      175913,
+      192956
+    ],
+    "IV": [
+      201451,
+      184418,
+      175913,
+      167386,
+      158872,
+      175913
+    ],
+    "V": [
+      192146,
+      174392,
+      165528,
+      156635,
+      148600,
+      166482
+    ],
+    "VI": [
+      158033,
+      154389,
+      150836,
+      145381,
+      143882,
+      150836
+    ],
+    "VII": [
+      148641,
+      147478,
+      145537,
+      143582,
+      141665,
+      145537
+    ]
+  },
+  "reviewRequired": [
+    "corrections",
+    "scope",
+    "level IV transitional rule",
+    "minimum wage"
+  ]
+}
