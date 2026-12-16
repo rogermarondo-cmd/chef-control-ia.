@@ -1,0 +1,97 @@
+{
+  "year": 2026,
+  "agreement": "79000275011992",
+  "annex": "C.2.2",
+  "status": "pending_independent_review",
+  "automaticSalaryEnabled": false,
+  "source": "https://pro360.es/media/convenios/publicaciones/hostaleria-turisme-catalunya.pdf#page=77",
+  "secondarySource": "https://laboria.app/convenio-colectivo/hosteleria/girona/",
+  "columns": [
+    "Ai",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "monthlyCents": {
+    "I": [
+      216719,
+      191796,
+      187024,
+      181814,
+      181814,
+      187024
+    ],
+    "II": [
+      197113,
+      179106,
+      177351,
+      165881,
+      164204,
+      177351
+    ],
+    "III": [
+      177919,
+      170244,
+      167674,
+      159871,
+      159871,
+      166996
+    ],
+    "IV": [
+      166398,
+      159842,
+      156080,
+      148429,
+      147345,
+      155509
+    ],
+    "V": [
+      152773,
+      150029,
+      143540,
+      143540,
+      143540,
+      143540
+    ],
+    "VI": [
+      141845,
+      141845,
+      141845,
+      139132,
+      139132,
+      141845
+    ],
+    "VII": [
+      136562,
+      136562,
+      136562,
+      136562,
+      136562,
+      136562
+    ],
+    "VII bis": [
+      122100,
+      122100,
+      122100,
+      122100,
+      122100,
+      122100
+    ],
+    "VIII": [
+      122100,
+      122100,
+      122100,
+      122100,
+      122100,
+      122100
+    ]
+  },
+  "reviewRequired": [
+    "official annex full pages",
+    "corrections",
+    "minimum wage compliance",
+    "establishment and occupational classification"
+  ]
+}
