@@ -1,0 +1,48 @@
+{
+  "status": "review_required",
+  "payroll_enabled": false,
+  "registry": "https://expinterweb.mites.gob.es/regcon/pub/consultaCodigoMapas?convenioMapa=79000275011992",
+  "review": [
+    {
+      "territory": "Maresme",
+      "year": 2026,
+      "source": "https://www.ccoo.cat/serveis/wp-content/uploads/sites/220/2026/03/convenio_hosteleria.pdf#page=50",
+      "annex": "A.7",
+      "columns": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "rows": {
+        "I": [
+          2132.94,
+          1936.98,
+          1874.82,
+          1745.45
+        ],
+        "II": [
+          1874.82,
+          1812.78,
+          1745.45,
+          1678.45
+        ]
+      },
+      "conflicting_summary": "https://www.ccoo.cat/serveis/wp-content/uploads/sites/220/2026/03/taules-salarials_maresme_definitivas.pdf#page=1",
+      "note": "Amounts differ; review June 2026 joint commission agreement before approval."
+    },
+    {
+      "territory": "Barcelona",
+      "status": "source_located",
+      "source": "https://www.ccoo.cat/serveis/conveni-de-la-industria-d-hostaleria-i-turisme-de-catalunya/"
+    },
+    {
+      "territory": "Lleida",
+      "code": "25100025012013",
+      "status": "separate_agreement_review_required",
+      "source": "https://www.ccoo.cat/serveis/noticies-conveni-hostaleria-catalunya/ccoo-signa-el-conveni-collectiu-dhostaleria-de-lleida/",
+      "note": "Original term ended June 2026; check subsequent official publications before using rates."
+    }
+  ],
+  "previous_dataset": "hospitality-catalonia-2026.json remains unverified; reconcile all matrices with official annexes and subsequent amendments."
+}
