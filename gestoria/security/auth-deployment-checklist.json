@@ -1,0 +1,39 @@
+{
+  "status": "blocked_until_verified",
+  "environment": "dedicated_gestoria_project",
+  "checks": [
+    {
+      "id": "provider",
+      "required": "Dedicated Supabase project configured; no shared Chef Control credentials"
+    },
+    {
+      "id": "callback",
+      "required": "Published HTTPS callback path matches provider allowlist"
+    },
+    {
+      "id": "email",
+      "required": "Verified email delivery, expiry and single use tested"
+    },
+    {
+      "id": "recovery",
+      "required": "Trusted recovery session verified before password update"
+    },
+    {
+      "id": "abuse",
+      "required": "Provider rate limits and abuse protection configured"
+    },
+    {
+      "id": "isolation",
+      "required": "Database RLS and private storage tested with two unrelated organizations"
+    },
+    {
+      "id": "privacy",
+      "required": "Privacy notice, retention and deletion procedures reviewed"
+    },
+    {
+      "id": "logout",
+      "required": "Session revocation and logout tested"
+    }
+  ],
+  "releasePolicy": "Do not enable real registration until every gate has evidence."
+}
