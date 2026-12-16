@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {initializeSupabase} from './supabase-bootstrap.mjs';
+import {createAuthAdapter} from './auth-client.mjs';
+import {changeRecoveredPassword} from './auth-recovery.mjs';
+test('reject secret key',()=>assert.throws(()=>initializeSupabase(()=>{}, {url:'https://example.supabase.co',publishableKey:'sb_secret_example'})));
+test('reject foreign project host',()=>assert.throws(()=>initializeSupabase(()=>{}, {url:'https://example.org',publishableKey:'sb_publishable_example'})));
+test('use PKCE',()=>assert.equal(initializeSupabase((u,k,o)=>o.auth.flowType,{url:'https://example.supabase.co',publishableKey:'sb_publishable_example'}),'pkce'));
+test('reject short registration password',async()=>assert.rejects(createAuthAdapter({},'https://example.org').register('a@example.org','short')));
+test('deny unconfirmed login',async()=>{let signedOut=false;const client={auth:{signInWithPassword:async()=>({data:{user:{id:'a'}}}),signOut:async()=>{signedOut=true;}}};await assert.rejects(createAuthAdapter(client,'https://example.org').login('a@example.org','example-password'));assert.equal(signedOut,true);});
+test('deny recovery without authorization',async()=>assert.rejects(changeRecoveredPassword({},'example-password','example-password',async()=>false)));
