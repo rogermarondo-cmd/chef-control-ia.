@@ -15,4 +15,4 @@ jobs:
         with:
           node-version: '22'
       - run: find gestoria -name '*.mjs' -exec node --check {} \;
-      - run: node --test gestoria/payroll/calculator.test.mjs gestoria/integration.test.mjs
+      - run: node --test gestoria/payroll/calculator.test.mjs gestoria/integration.test.mjs gestoria/tax/estimates.test.mjs
