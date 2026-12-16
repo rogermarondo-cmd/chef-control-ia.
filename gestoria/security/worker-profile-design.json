@@ -1,0 +1,42 @@
+{
+  "status": "design_only",
+  "fields": [
+    "employment_id",
+    "display_name",
+    "job_title",
+    "contract_type",
+    "start_date",
+    "end_date",
+    "working_hours",
+    "pay_frequency"
+  ],
+  "restrictedFields": [
+    "tax_identifier",
+    "bank_details",
+    "social_security_number"
+  ],
+  "sections": [
+    "employment",
+    "payslips",
+    "contracts",
+    "leave_requests",
+    "personal_details"
+  ],
+  "access": {
+    "worker": "own verified employment only",
+    "employer": "authorized organization only",
+    "public": "none"
+  },
+  "activation": [
+    "employer creates employment record",
+    "server verifies employer authorization",
+    "issue expiring invitation",
+    "worker verifies email and accepts invitation",
+    "server binds verified identity to employment"
+  ],
+  "rules": [
+    "Never expose payroll or identity data in public preview",
+    "Ending employment must not automatically erase historical documents; retention and access require legal review",
+    "No automatic official Social Security registration"
+  ]
+}
