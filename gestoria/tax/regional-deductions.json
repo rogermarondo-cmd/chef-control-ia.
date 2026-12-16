@@ -1,0 +1,119 @@
+{
+  "status": "draft_no_tax_rules_loaded",
+  "territories": [
+    {
+      "name": "Andalusia",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Aragó",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Astúries",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Illes Balears",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Canàries",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Cantàbria",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Castella-la Manxa",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Castella i Lleó",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Catalunya",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Comunitat Valenciana",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Extremadura",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Galícia",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Madrid",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Múrcia",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "La Rioja",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Ceuta",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Melilla",
+      "regime": "common_review_required"
+    },
+    {
+      "name": "Àlaba",
+      "regime": "foral_review_required"
+    },
+    {
+      "name": "Biscaia",
+      "regime": "foral_review_required"
+    },
+    {
+      "name": "Guipúscoa",
+      "regime": "foral_review_required"
+    },
+    {
+      "name": "Navarra",
+      "regime": "foral_review_required"
+    }
+  ],
+  "deductionCategories": [
+    "disability",
+    "family",
+    "housing",
+    "rent",
+    "education",
+    "donations",
+    "care",
+    "other"
+  ],
+  "requiredRuleFields": [
+    "taxYear",
+    "territory",
+    "officialSource",
+    "effectiveDates",
+    "eligibilityConditions",
+    "incomeLimits",
+    "amountFormula",
+    "compatibility",
+    "reviewedAt"
+  ],
+  "routing": "Determine fiscal residence and applicable regime before selecting rules; do not infer from current GPS location. Foral regimes require independent calculations. No deduction is assumed eligible.",
+  "officialEntryPoints": [
+    "https://sede.agenciatributaria.gob.es/",
+    "https://www.boe.es/",
+    "https://www.navarra.es/",
+    "https://www.araba.eus/",
+    "https://www.bizkaia.eus/",
+    "https://www.gipuzkoa.eus/"
+  ]
+}
