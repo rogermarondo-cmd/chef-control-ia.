@@ -1,0 +1,52 @@
+{
+  "status": "directory_only_not_verified_rules",
+  "country": "ES",
+  "languages": [
+    "ca",
+    "es",
+    "eu",
+    "gl"
+  ],
+  "topics": [
+    {
+      "id": "self-employed",
+      "urls": [
+        "https://portal.seg-social.gob.es/",
+        "https://sede.agenciatributaria.gob.es/"
+      ]
+    },
+    {
+      "id": "payroll",
+      "urls": [
+        "https://www.seg-social.es/",
+        "https://www.boe.es/",
+        "https://www.sepe.es/"
+      ]
+    },
+    {
+      "id": "formation",
+      "urls": [
+        "https://paeelectronico.es/"
+      ]
+    },
+    {
+      "id": "personal-tax",
+      "urls": [
+        "https://sede.agenciatributaria.gob.es/"
+      ]
+    },
+    {
+      "id": "worker-rights",
+      "urls": [
+        "https://www.mites.gob.es/",
+        "https://www.boe.es/"
+      ]
+    }
+  ],
+  "policy": {
+    "requireReviewedRuleForAmounts": true,
+    "requireTaxYearAndJurisdiction": true,
+    "neverTreatDirectoryAsEvidence": true,
+    "doNotSendPersonalData": true
+  }
+}
