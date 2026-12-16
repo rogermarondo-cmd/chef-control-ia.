@@ -1,0 +1,71 @@
+{
+  "status": "review_required",
+  "payroll_enabled": false,
+  "agreement": "79000275011992",
+  "sources": [
+    "https://hostaljobs.com/wp-content/uploads/2025/10/Conveni-Hostaleria-Barcelona.pdf#page=2",
+    "https://hostaljobs.com/wp-content/uploads/2025/10/Conveni-Hosteleria.pdf#page=2",
+    "https://pro360.es/media/convenios/publicaciones/hostaleria-turisme-catalunya.pdf#page=62"
+  ],
+  "roles": [
+    {
+      "id": "head_chef",
+      "ca": "Cap de cuina",
+      "es": "Jefe de cocina",
+      "eu": "Sukaldeburua",
+      "gl": "Xefe de cociña",
+      "Barcelona": "I",
+      "Girona": "I"
+    },
+    {
+      "id": "sous_chef",
+      "ca": "Segon cap de cuina",
+      "es": "Segundo jefe de cocina",
+      "eu": "Sukaldeburuordea",
+      "gl": "Segundo xefe de cociña",
+      "Barcelona": "II",
+      "Girona": "II"
+    },
+    {
+      "id": "chef_de_partie",
+      "ca": "Cap de partida",
+      "es": "Jefe de partida",
+      "eu": "Partidaburua",
+      "gl": "Xefe de partida",
+      "Barcelona": "II",
+      "Girona": "III"
+    },
+    {
+      "id": "cook",
+      "ca": "Cuiner/a",
+      "es": "Cocinero/a",
+      "eu": "Sukaldaria",
+      "gl": "Cociñeiro/a",
+      "Barcelona": "III",
+      "Girona": "IV"
+    },
+    {
+      "id": "waiter",
+      "ca": "Cambrer/a",
+      "es": "Camarero/a",
+      "eu": "Zerbitzaria",
+      "gl": "Camareiro/a",
+      "Barcelona": "III",
+      "Girona": "IV"
+    },
+    {
+      "id": "cook_assistant",
+      "ca": "Ajudant de cuina",
+      "es": "Ayudante de cocina",
+      "eu": "Sukaldeko laguntzailea",
+      "gl": "Axudante de cociña",
+      "Barcelona": null,
+      "Girona": null
+    }
+  ],
+  "notes": [
+    "Assistant role requires distinction between ayudante de cocinero and auxiliar de cocina.",
+    "Confirm Girona annex and Barcelona annex plus July correction before approval.",
+    "No fallback across territories; Tarragona, Maresme and Lleida remain unmapped."
+  ]
+}
