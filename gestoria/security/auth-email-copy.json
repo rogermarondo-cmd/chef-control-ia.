@@ -1,0 +1,50 @@
+{
+  "ca": {
+    "verify": {
+      "subject": "Confirma el teu compte",
+      "body": "Confirma el correu per activar el teu compte de La Teva Gestoria.",
+      "button": "Confirma el correu"
+    },
+    "reset": {
+      "subject": "Recupera la contrasenya",
+      "body": "Si has sol·licitat una contrasenya nova, utilitza aquest enllaç. Si no, ignora el missatge.",
+      "button": "Canvia la contrasenya"
+    }
+  },
+  "es": {
+    "verify": {
+      "subject": "Confirma tu cuenta",
+      "body": "Confirma tu correo para activar tu cuenta de La Teva Gestoria.",
+      "button": "Confirma el correo"
+    },
+    "reset": {
+      "subject": "Recupera tu contraseña",
+      "body": "Si has solicitado una nueva contraseña, utiliza este enlace. Si no, ignora el mensaje.",
+      "button": "Cambia la contraseña"
+    }
+  },
+  "eu": {
+    "verify": {
+      "subject": "Berretsi zure kontua",
+      "body": "Berretsi helbide elektronikoa La Teva Gestoria kontua aktibatzeko.",
+      "button": "Berretsi helbidea"
+    },
+    "reset": {
+      "subject": "Berreskuratu pasahitza",
+      "body": "Pasahitz berria eskatu baduzu, erabili esteka hau. Bestela, ez egin kasurik mezuari.",
+      "button": "Aldatu pasahitza"
+    }
+  },
+  "gl": {
+    "verify": {
+      "subject": "Confirma a túa conta",
+      "body": "Confirma o correo para activar a túa conta de La Teva Gestoria.",
+      "button": "Confirma o correo"
+    },
+    "reset": {
+      "subject": "Recupera o teu contrasinal",
+      "body": "Se solicitaches un novo contrasinal, utiliza esta ligazón. Se non, ignora a mensaxe.",
+      "button": "Cambia o contrasinal"
+    }
+  }
+}
