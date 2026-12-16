@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {cashForecast} from './accounting/cash-forecast.mjs';
+import {canAccess} from './security/access-policy.mjs';
+import {hasEntitlement} from './billing/entitlements.mjs';
+const entry={id:'a',month:'2027-01',amount:200,direction:'out',status:'expected'};
+const forecast={openingBalance:100,months:['2027-01','2027-02'],entries:[entry]};
+test('expected payments excluded by default',()=>assert.equal(cashForecast(forecast)[0].closing,100));
+test('expected payments expose shortfall',()=>assert.equal(cashForecast({...forecast,includeExpected:true})[1].shortfall,100));
+test('duplicate movements rejected',()=>assert.throws(()=>cashForecast({...forecast,entries:[entry,entry]})));
+const identity={id:'a',emailVerified:true};
+test('unverified identity denied',()=>assert.equal(canAccess({identity:{...identity,emailVerified:false},resource:{kind:'own_profile',userId:'a'},action:'read'}),false));
+test('other profile denied',()=>assert.equal(canAccess({identity,resource:{kind:'own_profile',userId:'b'},action:'read'}),false));
+test('admin requires MFA',()=>assert.equal(canAccess({identity:{...identity,platformRole:'admin'},resource:{kind:'admin_metrics'},action:'read'}),false));
+test('worker access free but verified',()=>{assert.equal(hasEntitlement({identity,feature:'worker_portal',workerAccessVerified:true}),true);assert.equal(hasEntitlement({identity,feature:'worker_portal'}),false);});
+test('unverified subscription denied',()=>assert.equal(hasEntitlement({identity,feature:'payroll',asOf:'2027-01-01',subscription:{accountId:'a',plan:'empresa',status:'active',paidThrough:'2027-02-01'}}),false));
