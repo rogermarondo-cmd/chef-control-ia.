@@ -1,0 +1,93 @@
+{
+  "year": 2026,
+  "agreement": "79000275011992",
+  "status": "pending_correction_review",
+  "automaticSalaryEnabled": false,
+  "barcelona": {
+    "annex": "A.3",
+    "source": "https://fesmcugt.b-cdn.net/app/uploads/2024/08/Hosteleria-Catalunya25-28.pdf#page=49",
+    "columns": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "monthlyCents": {
+      "I": [
+        212129,
+        192628,
+        186451,
+        173587,
+        192628
+      ],
+      "II": [
+        186451,
+        180282,
+        173587,
+        166928,
+        180282
+      ],
+      "III": [
+        180305,
+        173587,
+        170513,
+        160725,
+        173639
+      ],
+      "IV": [
+        160725,
+        160725,
+        157705,
+        157705,
+        160725
+      ],
+      "V": [
+        157705,
+        157705,
+        154114,
+        154114,
+        157705
+      ],
+      "V Bis": [
+        140489,
+        140489,
+        138687,
+        138687,
+        140489
+      ],
+      "VI": [
+        123272,
+        123272,
+        123272,
+        123272,
+        123272
+      ]
+    }
+  },
+  "maresme": {
+    "annex": "A.7",
+    "status": "partial",
+    "source": "https://www.ccoo.cat/serveis/wp-content/uploads/sites/220/2026/03/convenio_hosteleria.pdf#page=50",
+    "columns": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "monthlyCents": {
+      "I": [
+        213294,
+        193698,
+        187482,
+        174545
+      ],
+      "II": [
+        187482,
+        181278,
+        174545,
+        167845
+      ]
+    }
+  }
+}
