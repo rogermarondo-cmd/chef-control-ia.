@@ -1,0 +1,33 @@
+{
+  "code": "79000275011992",
+  "resolution": "EMT/774/2026",
+  "publication": "2026-03-23",
+  "validFrom": "2025-01-01",
+  "validTo": "2028-12-31",
+  "registry": "https://expinterweb.mites.gob.es/regcon/pub/consultaCodigoMapas?convenioMapa=79000275011992",
+  "publishedText": "https://www.ccoo.cat/serveis/wp-content/uploads/sites/220/2026/03/convenio_hosteleria.pdf",
+  "correctionReported": "2026-07-06",
+  "annexes": [
+    {
+      "id": "A",
+      "territories": [
+        "Barcelona",
+        "Maresme"
+      ]
+    },
+    {
+      "id": "B",
+      "territories": [
+        "Tarragona"
+      ]
+    },
+    {
+      "id": "C",
+      "territories": [
+        "Girona"
+      ]
+    }
+  ],
+  "status": "pending_correction_and_scope_review",
+  "automaticSalaryEnabled": false
+}
