@@ -1,0 +1,134 @@
+{
+  "status": "pending_primary_source_review",
+  "currency": "EUR",
+  "year": 2026,
+  "agreement": {
+    "code": "79000275011992",
+    "resolution": "EMT/774/2026",
+    "publication": "DOGC 9630, 2026-03-23",
+    "valid_from": "2025-01-01",
+    "valid_until": "2028-12-31",
+    "source": "https://www.ccoo.cat/serveis/wp-content/uploads/sites/220/2026/03/convenio_hosteleria.pdf"
+  },
+  "tables": [
+    {
+      "territory": "Girona",
+      "period": "month",
+      "source": "https://www.ccoo.cat/serveis/wp-content/uploads/sites/220/2026/03/taules-salarias-2025-2025-gin_def.pdf#page=1",
+      "columns": [
+        "Ai",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "rows": {
+        "I": [
+          2167.19,
+          1917.96,
+          1870.24,
+          1818.14,
+          1818.14,
+          1870.24
+        ],
+        "II": [
+          1971.13,
+          1791.06,
+          1773.51,
+          1658.81,
+          1642.04,
+          1773.51
+        ],
+        "III": [
+          1779.19,
+          1702.44,
+          1676.74,
+          1598.71,
+          1598.71,
+          1669.96
+        ],
+        "IV": [
+          1663.98,
+          1598.42,
+          1560.8,
+          1484.29,
+          1473.45,
+          1555.09
+        ],
+        "V": [
+          1527.73,
+          1500.29,
+          1435.4,
+          1435.4,
+          1435.4,
+          1435.4
+        ]
+      }
+    },
+    {
+      "territory": "Tarragona",
+      "period": "month",
+      "source": "https://www.ccoo.cat/serveis/wp-content/uploads/sites/220/2026/03/taules-salarial-tgn-2025-2026_def.pdf#page=1",
+      "columns": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "rows": {
+        "I": [
+          2355.22,
+          2185.07,
+          2099.55,
+          2014.62,
+          1929.55,
+          2099.55
+        ],
+        "II": [
+          2268.61,
+          2099.55,
+          2014.62,
+          1929.56,
+          1844.18,
+          2014.62
+        ],
+        "III": [
+          2185.07,
+          2014.8,
+          1929.56,
+          1844.18,
+          1759.13,
+          1929.56
+        ],
+        "IV": [
+          2014.51,
+          1844.18,
+          1759.13,
+          1673.86,
+          1588.72,
+          1759.13
+        ],
+        "V": [
+          1921.46,
+          1743.92,
+          1655.28,
+          1566.35,
+          1486,
+          1664.82
+        ]
+      }
+    }
+  ],
+  "pending": [
+    "remaining levels",
+    "Barcelona and Maresme",
+    "Lleida separate agreement 25100025012013",
+    "official annex review",
+    "occupation and establishment mapping",
+    "SMI and supplements checks"
+  ],
+  "verified_at": null
+}
