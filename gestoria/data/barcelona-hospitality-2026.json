@@ -1,0 +1,73 @@
+{
+  "status": "pending_amendment_review",
+  "payroll_enabled": false,
+  "code": "79000275011992",
+  "year": 2026,
+  "territory": "Barcelona",
+  "annex": "A.3",
+  "source": "https://pro360.es/media/convenios/publicaciones/hostaleria-turisme-catalunya.pdf#page=48",
+  "crosscheck": "https://fesmcugt.b-cdn.net/app/uploads/2024/08/Hosteleria-Catalunya25-28.pdf#page=49",
+  "columns": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "rows": {
+    "I": [
+      2121.29,
+      1926.28,
+      1864.51,
+      1735.87,
+      1926.28
+    ],
+    "II": [
+      1864.51,
+      1802.82,
+      1735.87,
+      1669.28,
+      1802.82
+    ],
+    "III": [
+      1803.05,
+      1735.87,
+      1705.13,
+      1607.25,
+      1736.39
+    ],
+    "IV": [
+      1607.25,
+      1607.25,
+      1577.05,
+      1577.05,
+      1607.25
+    ],
+    "V": [
+      1577.05,
+      1577.05,
+      1541.14,
+      1541.14,
+      1577.05
+    ],
+    "V Bis": [
+      1404.89,
+      1404.89,
+      1386.87,
+      1386.87,
+      1404.89
+    ],
+    "VI": [
+      1232.72,
+      1232.72,
+      1232.72,
+      1232.72,
+      1232.72
+    ]
+  },
+  "supplements": {
+    "meals_in_kind_monthly": 59.21,
+    "accommodation_monthly_if_eligible": 55.53
+  },
+  "verified_at": null
+}
