@@ -1,0 +1,50 @@
+{
+  "ca": {
+    "verify": {
+      "subject": "Confirma el teu correu — La Teva Gestoria",
+      "body": "Confirma el teu correu per activar el compte. Si no has fet aquesta sol·licitud, ignora el missatge.",
+      "button": "Confirma el correu"
+    },
+    "reset": {
+      "subject": "Recupera la contrasenya — La Teva Gestoria",
+      "body": "Utilitza l’enllaç per establir una nova contrasenya. Si no ho has sol·licitat, ignora el missatge.",
+      "button": "Canvia la contrasenya"
+    }
+  },
+  "es": {
+    "verify": {
+      "subject": "Confirma tu correo — La Teva Gestoria",
+      "body": "Confirma tu correo para activar la cuenta. Si no lo has solicitado, ignora este mensaje.",
+      "button": "Confirmar correo"
+    },
+    "reset": {
+      "subject": "Recupera tu contraseña — La Teva Gestoria",
+      "body": "Utiliza el enlace para establecer una nueva contraseña. Si no lo has solicitado, ignora este mensaje.",
+      "button": "Cambiar contraseña"
+    }
+  },
+  "eu": {
+    "verify": {
+      "subject": "Berretsi zure helbide elektronikoa — La Teva Gestoria",
+      "body": "Berretsi helbide elektronikoa kontua aktibatzeko. Zuk eskatu ez baduzu, ez egin kasurik mezuari.",
+      "button": "Berretsi helbidea"
+    },
+    "reset": {
+      "subject": "Berreskuratu pasahitza — La Teva Gestoria",
+      "body": "Erabili esteka pasahitz berria ezartzeko. Zuk eskatu ez baduzu, ez egin kasurik mezuari.",
+      "button": "Aldatu pasahitza"
+    }
+  },
+  "gl": {
+    "verify": {
+      "subject": "Confirma o teu correo — La Teva Gestoria",
+      "body": "Confirma o teu correo para activar a conta. Se non o solicitaches, ignora esta mensaxe.",
+      "button": "Confirmar correo"
+    },
+    "reset": {
+      "subject": "Recupera o teu contrasinal — La Teva Gestoria",
+      "body": "Utiliza a ligazón para establecer un novo contrasinal. Se non o solicitaches, ignora esta mensaxe.",
+      "button": "Cambiar contrasinal"
+    }
+  }
+}
