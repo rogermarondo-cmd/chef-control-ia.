@@ -1,0 +1,31 @@
+-- Draft migration for a dedicated PostgreSQL backend. Not applied or tested.
+BEGIN;
+CREATE SCHEMA gestoria_private;
+REVOKE ALL ON SCHEMA gestoria_private FROM PUBLIC;
+SET LOCAL search_path = gestoria_private, pg_catalog;
+CREATE TABLE organizations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, kind text NOT NULL CHECK(kind IN ('company','self_employed')));
+CREATE TABLE organization_members (organization_id uuid REFERENCES organizations(id), user_id uuid NOT NULL, role text NOT NULL CHECK(role IN ('owner','payroll_admin')), PRIMARY KEY(organization_id,user_id));
+CREATE TABLE employments (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), organization_id uuid NOT NULL REFERENCES organizations(id), worker_user_id uuid, status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','active','ended')), created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE invitations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), employment_id uuid NOT NULL REFERENCES employments(id), normalized_email text NOT NULL, token_hash bytea NOT NULL UNIQUE CHECK(octet_length(token_hash)=32), expires_at timestamptz NOT NULL, consumed_at timestamptz, revoked_at timestamptz);
+CREATE TABLE payroll_documents (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), employment_id uuid NOT NULL REFERENCES employments(id), period date NOT NULL CHECK(extract(day from period)=1), private_storage_key text NOT NULL UNIQUE, status text NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','published')), published_at timestamptz, CHECK((status='published')=(published_at IS NOT NULL)));
+CREATE TABLE audit_events (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, actor_id uuid NOT NULL, action text NOT NULL, resource_id uuid NOT NULL, occurred_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX ON employments(organization_id);
+CREATE INDEX ON employments(worker_user_id);
+CREATE INDEX ON payroll_documents(employment_id,period);
+CREATE INDEX ON invitations(employment_id);
+REVOKE ALL ON ALL TABLES IN SCHEMA gestoria_private FROM PUBLIC;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA gestoria_private FROM PUBLIC;
+ALTER TABLE organizations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE organization_members ENABLE ROW LEVEL SECURITY;
+ALTER TABLE employments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE invitations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE payroll_documents ENABLE ROW LEVEL SECURITY;
+ALTER TABLE audit_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE organizations FORCE ROW LEVEL SECURITY;
+ALTER TABLE organization_members FORCE ROW LEVEL SECURITY;
+ALTER TABLE employments FORCE ROW LEVEL SECURITY;
+ALTER TABLE invitations FORCE ROW LEVEL SECURITY;
+ALTER TABLE payroll_documents FORCE ROW LEVEL SECURITY;
+ALTER TABLE audit_events FORCE ROW LEVEL SECURITY;
+-- Intentionally no policies or application grants: deny access until identity integration and authorization tests exist. Superusers/BYPASSRLS remain privileged. No real data.
+COMMIT;
