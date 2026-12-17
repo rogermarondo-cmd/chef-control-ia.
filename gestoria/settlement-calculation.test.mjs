@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {calculateSettlement} from './settlement-calculation.mjs';
+const base={pendingSalary:90000,unusedVacation:60000,extraPay:75000,salaryDeductions:15000,severance:500000};
+test('separate settlement and severance',()=>assert.deepEqual(calculateSettlement(base),{grossSettlement:225000,salaryDeductions:15000,netSettlement:210000,severance:500000,severanceDeductions:0,netSeverance:500000,total:710000}));
+test('no severance',()=>assert.equal(calculateSettlement({...base,severance:0}).total,210000));
+test('separate severance deductions',()=>assert.equal(calculateSettlement({...base,severanceDeductions:10000}).total,700000));
+test('reject invalid amounts',()=>{for(const pendingSalary of [-1,0.5,NaN,Infinity])assert.throws(()=>calculateSettlement({...base,pendingSalary}));});
+test('reject excessive deductions',()=>{assert.throws(()=>calculateSettlement({...base,salaryDeductions:225001}));assert.throws(()=>calculateSettlement({...base,severanceDeductions:500001}));});
+test('reject unsafe total',()=>assert.throws(()=>calculateSettlement({...base,severance:Number.MAX_SAFE_INTEGER})));
