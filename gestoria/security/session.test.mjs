@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {verifiedUser} from './session.mjs';
+const config={url:'https://example.invalid',publishableKey:'test-only'};
+const user={id:'00000000-0000-4000-8000-000000000001',email:'synthetic@example.invalid',email_confirmed_at:'2026-01-01'};
+test('missing or malformed credentials never contact provider',async()=>{for(const token of [null,'Basic abc','Bearer a b']) assert.equal(await verifiedUser(token,config,()=>{throw Error('unexpected network')}),null);});
+test('verified identity returned without role claims',async()=>{assert.deepEqual(await verifiedUser('Bearer abc',config,async()=>Response.json({...user,role:'employer'})),{id:user.id,email:user.email});});
+test('unverified email denied',async()=>{assert.equal(await verifiedUser('Bearer abc',config,async()=>Response.json({...user,email_confirmed_at:null})),null);});
+test('invalid session denied',async()=>{assert.equal(await verifiedUser('Bearer abc',config,async()=>new Response(null,{status:401})),null);});
+test('provider outage fails closed',async()=>{await assert.rejects(verifiedUser('Bearer abc',config,async()=>new Response(null,{status:503})));});
+test('insecure provider URL rejected',async()=>{await assert.rejects(verifiedUser('Bearer abc',{...config,url:'http://example.invalid'},()=>{throw Error('unexpected network')}),/Invalid authentication URL/);});
