@@ -1,0 +1,23 @@
+name: Gestoria staging security tests
+on:
+  push:
+    branches: [gestoria-access-security]
+    paths:
+      - 'gestoria/security/**'
+      - '.github/workflows/gestoria-security-tests.yml'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: gestoria/security
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node --check server.mjs
