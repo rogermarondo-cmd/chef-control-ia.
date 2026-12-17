@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {membershipRole} from './membership.mjs';
+const user={id:'00000000-0000-4000-8000-000000000001'};
+const org='00000000-0000-4000-8000-000000000002';
+const config={url:'https://example.invalid',publishableKey:'synthetic'};
+const row={user_id:user.id,organization_id:org,role:'worker'};
+const lookup=(rows)=>membershipRole(user,org,'Bearer synthetic',config,async()=>Response.json(rows));
+test('valid worker membership',async()=>assert.equal(await lookup([row]),'worker'));
+test('valid employer membership',async()=>assert.equal(await lookup([{...row,role:'employer'}]),'employer'));
+test('missing membership denied',async()=>assert.equal(await lookup([]),null));
+test('other organization denied',async()=>assert.equal(await lookup([{...row,organization_id:user.id}]),null));
+test('other user denied',async()=>assert.equal(await lookup([{...row,user_id:org}]),null));
+test('unknown role denied',async()=>assert.equal(await lookup([{...row,role:'admin'}]),null));
+test('duplicate membership denied',async()=>assert.equal(await lookup([row,row]),null));
+test('provider failure fails closed',async()=>assert.rejects(membershipRole(user,org,'Bearer synthetic',config,async()=>new Response(null,{status:503}))));
+test('lookup scoped to verified user and organization',async()=>{await membershipRole(user,org,'Bearer synthetic',config,async(url,opts)=>{assert.equal(url.searchParams.get('user_id'),'eq.'+user.id);assert.equal(url.searchParams.get('organization_id'),'eq.'+org);assert.equal(opts.headers.Authorization,'Bearer synthetic');return Response.json([row]);});});
