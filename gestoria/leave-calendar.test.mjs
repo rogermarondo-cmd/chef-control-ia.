@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {leaveBalance} from './leave-calendar.mjs';
+const base={year:2027,entitlement:30,mode:'calendar',approved:[{start:'2027-01-01',end:'2027-01-07'}]};
+test('calendar days inclusive',()=>assert.deepEqual(leaveBalance(base),{entitlement:30,used:7,remaining:23}));
+test('working days exclude weekends and supplied holidays',()=>assert.equal(leaveBalance({...base,mode:'working',workingDays:[1,2,3,4,5],holidays:['2027-01-01']}).used,4));
+test('overlap counted once',()=>assert.equal(leaveBalance({...base,approved:[...base.approved,{start:'2027-01-05',end:'2027-01-09'}]}).used,9));
+test('cross-year clipping',()=>assert.equal(leaveBalance({...base,approved:[{start:'2026-12-29',end:'2027-01-02'}]}).used,2));
+test('invalid date rejected',()=>assert.throws(()=>leaveBalance({...base,approved:[{start:'2027-02-30',end:'2027-03-05'}]})));
+test('negative balance remains visible',()=>assert.equal(leaveBalance({...base,entitlement:5}).remaining,-2));
