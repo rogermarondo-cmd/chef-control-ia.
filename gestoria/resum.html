@@ -1,0 +1,41 @@
+<!doctype html><html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resum del matí · La Teva Gestoria</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#163347;font:17px/1.5 system-ui}main{max-width:980px;margin:auto;padding:18px}header{background:#103447;color:white;padding:22px;border-radius:20px;margin:16px 0}h1,h2,p{margin:6px 0}h1{font-size:clamp(28px,5vw,40px)}h2{font-size:21px}small{font-size:15px}a{color:#10635f}nav,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}button,select,textarea{font:inherit;border:1px solid #bacbd0;border-radius:12px;padding:11px;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#00867c}button[aria-pressed=true],.primary{background:#086961;color:white}#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}#cards button{text-align:left;font-size:16px}b{display:block;font-size:29px}article{padding:18px;background:white;border:1px solid #d6e1e3;border-radius:16px;margin:12px 0}article p{margin:10px 0 16px}.due{background:#fff0d9;color:#864708;border-radius:8px;padding:4px 9px}summary{cursor:pointer;padding:12px 0;color:#086961}textarea{width:100%;min-height:210px}progress{width:100%;accent-color:#58d4b8}button:focus-visible,summary:focus-visible{outline:3px solid #d89032}@media(max-width:680px){#cards{grid-template-columns:1fr 1fr}main{padding:12px}article{padding:14px}}
+</style><main><nav><a href="./index.html">← La Teva Gestoria</a><small>Prova · Dades fictícies</small></nav>
+<header><small id="date"></small><h1>Resum del matí</h1><p id="total" aria-live="polite"></p><progress id="bar"></progress><p id="next"></p></header>
+<label for="client">Cartera de clients</label> <select id="client"><option value="-1">Tots els clients</option></select>
+<div id="cards"></div><div class="row"><button id="all">Totes les pendents</button><button id="done">Revisades</button></div>
+<p><small>Els terminis són simulats. Els canvis es desen en aquest navegador. No hi introdueixis dades reals.</small></p>
+<section id="list"></section><button id="reset">Reinicia la demostració</button><p id="notice" role="status"></p></main>
+<script>
+const $=id=>document.getElementById(id),clients=['Forn del Pont · Autònom amb 5 treballadors','Taller del Nord SL','Estudi del Bosc SL'],cats=['Factures','Documents','Venciments','Nòmines'];
+const amounts=[346,870,1250,612,248,492,1080,330,690,195,780,346];
+const jobs=[
+[2,0,'Revisió trimestral','Contrasta els totals de vendes i compres abans de preparar la liquidació.',0],
+[3,0,'Nòmina 3 de 5','El registre indica 8 hores complementàries i l’esborrany en recull 6. Revisa les 2 hores de diferència.',0],
+[2,1,'Retencions del període','Comprova el resum de retencions amb les nòmines i les factures professionals.',3],
+...[ 'el resum de vendes','les factures de proveïdors','el registre de despeses'].map((d,i)=>[1,i,'Falta '+d,'Demana '+d+' del període en revisió.',1,d]),
+...amounts.map((v,i)=>[0,i===11?0:i%3,'Factura F-'+(101+i)+' · '+v.toLocaleString('ca-ES',{style:'currency',currency:'EUR'}),i===11?'Possible duplicat de F-101. Compara el proveïdor, la data i el número original.':'Verifica el proveïdor, la data i l’import amb el document original.',null])
+];
+const key='gestoria.mati.demo.v1';let state={},filter=-1;
+try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('notice').textContent='No s’han pogut desar els canvis en aquest navegador.'}}
+clients.forEach((c,i)=>$('client').add(new Option(c,i)));
+function el(tag,txt,parent){let e=document.createElement(tag);e.textContent=txt;parent.append(e);return e}
+function choose(n){filter=n;render()}
+function render(){
+let ids=jobs.map((_,i)=>i).filter(i=>+$('client').value===-1||jobs[i][1]===+$('client').value),open=ids.filter(i=>!state[i]);
+$('date').textContent=new Date().toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'});
+$('total').textContent=open.length+' de '+ids.length+' tasques pendents';
+$('bar').max=ids.length;$('bar').value=ids.length-open.length;
+$('next').textContent=open.length?'Primer pas · '+jobs[open[0]][2]:'Tot revisat';
+$('cards').replaceChildren();cats.forEach((c,k)=>{let b=el('button','',$('cards'));el('b',open.filter(i=>jobs[i][0]===k).length,b);el('span',c,b);b.setAttribute('aria-pressed',filter===k);b.onclick=()=>choose(k)});
+$('all').setAttribute('aria-pressed',filter===-1);$('done').setAttribute('aria-pressed',filter===4);$('done').textContent='Revisades ('+(ids.length-open.length)+')';
+let list=$('list');list.replaceChildren();let visible=ids.filter(i=>filter===4?state[i]:!state[i]&&(filter===-1||jobs[i][0]===filter));
+if(!visible.length)el('p',filter===4?'Encara no hi ha tasques revisades.':'No hi ha tasques pendents en aquesta selecció.',list);
+visible.forEach(i=>{let [k,c,title,desc,d,doc]=jobs[i],a=el('article','',list),r=el('div','',a);r.className='row';el('small',clients[c],r);if(d!==null)el('small',['Avui','Demà','','En 3 dies'][d],r).className='due';el('h2',title,a);el('p',desc,a);
+if(doc){let det=el('details','',a);el('summary','Revisa l’esborrany de correu',det);let t=el('textarea','',det);t.setAttribute('aria-label','Correu per a '+clients[c]);t.value=state['d'+i]??('Bon dia,\n\nPer completar la revisió ens falta '+doc+'. Ens ho podeu fer arribar pel canal segur habitual?\n\nMoltes gràcies,\nLa Teva Gestoria');t.oninput=()=>{state['d'+i]=t.value;save()};let cp=el('button','Copia el text',det);cp.onclick=async()=>{try{await navigator.clipboard.writeText(t.value);cp.textContent='Copiat'}catch{t.select();cp.textContent='Copia el text seleccionat'}}}
+let b=el('button',state[i]?'Torna a obrir':'Marca com a revisada',a);b.className='primary';b.onclick=()=>{state[i]=!state[i];save();render()}
+})}
+$('all').onclick=()=>choose(-1);$('done').onclick=()=>choose(4);$('client').onchange=()=>choose(-1);$('reset').onclick=()=>{if(confirm('Vols reiniciar les tasques i els esborranys de prova?')){state={};save();$('client').value='-1';choose(-1)}};render()
+</script></html>
